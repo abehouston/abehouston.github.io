@@ -1,4 +1,5 @@
 //Ship movement
+
 const ship= document.querySelector('.ship');
 
 let shipX = 0;
@@ -16,6 +17,11 @@ document.addEventListener('keydown', function(event) {
         shipX = shipX + speed;
     }
 
+    if (event.key === ' ') {
+        event.preventDefault(); //no scroll
+        shootBullet();
+    }
+
     if (shipX < -limit){
         shipX = -limit;
     }
@@ -28,6 +34,7 @@ document.addEventListener('keydown', function(event) {
 });
 
 //Number Movement
+
 let numberRow = document.querySelector(".number-row");
 let rowX = 0;
 let rowSpeed = 2;
@@ -51,4 +58,42 @@ function moveNumbers() {
         rowSpeed = 2;
     }
     numberRow.style.left = rowX + "px";
+}
+
+//Bullet Movement/Shooting Mechanism
+
+let bullet = document.querySelector(".bullet");
+let bulletX = 0;
+let bulletY = 0;
+let bulletShot = false;
+let bulletLimit = 640;
+
+//mobile
+if(window.innerWidth < 700){
+    bulletLimit = 480;
+}
+
+setInterval(moveBullet, 20);
+
+function shootBullet(){
+    if(bulletShot == false){
+        bulletShot = true;
+        bulletX = shipX;
+        bulletY = 160;
+        bullet.style.marginLeft = (bulletX - 2) + "px"; //shifts bullet away from center
+        bullet.style.bottom = bulletY + "px";
+        bullet.style.display = "block";
+    }
+}
+
+function moveBullet(){
+    if(bulletShot == true){
+        bulletY = bulletY + 10;
+
+        if(bulletY > bulletLimit){
+            bulletShot = false;
+            bullet.style.display = "none";
+    }
+    bullet.style.bottom = bulletY +"px";
+    }
 }

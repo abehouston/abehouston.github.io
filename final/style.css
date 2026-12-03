@@ -32,6 +32,9 @@ body {
 
 /* ---------- The game screen ---------- */
 .screen {
+
+position: relative; /* my code */
+
   width: 100%;
   max-width: 960px;
   height: 680px;
@@ -327,4 +330,14 @@ position: relative; /* my code */
   .phone-number {
     font-size: 14px;
   }
+}
+
+/* my bullet code */
+.bullet{
+    position: absolute;
+    left: 50%;
+    width: 4px;
+    height: 16px;
+    background-color: #FF0000;
+    display: none;
 }
