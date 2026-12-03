@@ -26,3 +26,29 @@ document.addEventListener('keydown', function(event) {
 
     ship.style.left = shipX + "px";
 });
+
+//Number Movement
+let numberRow = document.querySelector(".number-row");
+let rowX = 0;
+let rowSpeed = 2;
+let rowLimit = 150;
+
+//for mobile
+if(window.innerWidth<700){
+rowLimit = 40;
+}
+
+setInterval(moveNumbers, 30);
+
+function moveNumbers() {
+    rowX = rowX + rowSpeed;
+
+    if (rowX > rowLimit) {
+        rowSpeed = -2;
+    }
+
+    if (rowX < -rowLimit) {
+        rowSpeed = 2;
+    }
+    numberRow.style.left = rowX + "px";
+}

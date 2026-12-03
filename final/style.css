@@ -102,6 +102,7 @@ body {
 
 /* ---------- Row of numbers ---------- */
 .number-row {
+position: relative; /* my code */
   display: flex;
   align-items: center;
   gap: 12px;
