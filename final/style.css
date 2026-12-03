@@ -1,0 +1,327 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/PressStart2P-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Regular.ttf');
+}
+
+/*
+  Color palette (all pass contrast on black #000000)
+  Red      #FF0000  5.25:1
+  Cyan     #00FFDE  16.4:1
+  Magenta  #FF00DE  6.6:1
+  Yellow   #FFFF00  19.6:1
+  White    #FFFFFF  21:1
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 8px;
+}
+
+/* ---------- The game screen ---------- */
+.screen {
+  width: 100%;
+  max-width: 960px;
+  height: 680px;
+  margin: 40px auto;
+  border: 3px solid #00FFDE;
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- Title and directions ---------- */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  font-weight: normal;
+  color: #FF0000;
+}
+
+.controls {
+  display: flex;
+  gap: 24px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.controls-label {
+  font-size: 12px;
+}
+
+.arrow-keys {
+  display: flex;
+  gap: 4px;
+}
+
+.key {
+  border: 2px solid #00FFDE;
+  border-radius: 4px;
+  height: 32px;
+  font-size: 16px;
+  text-align: center;
+  line-height: 28px;
+}
+
+.arrow-key {
+  width: 36px;
+}
+
+.space-key {
+  width: 90px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+}
+
+/* ---------- Row of numbers ---------- */
+.number-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.number {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 36px;
+  color: #00FFDE;
+}
+
+.backspace {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #FF00DE;
+  border-radius: 50%;
+  color: #FF00DE;
+  font-size: 18px;
+  text-align: center;
+  line-height: 36px;
+}
+
+/* Mobile directions are hidden on desktop */
+.controls-mobile {
+  display: none;
+}
+
+/* ---------- Ship and phone number ---------- */
+.bottom-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- Player ship ---------- */
+/* Each part is a small box placed inside the ship */
+.ship {
+  position: relative;
+  width: 56px;
+  height: 60px;
+}
+
+.ship div {
+  position: absolute;
+}
+
+.ship-gun-left {
+  left: 4px;
+  top: 24px;
+  width: 4px;
+  height: 24px;
+  background-color: #FF0000;
+}
+
+.ship-gun-right {
+  left: 48px;
+  top: 24px;
+  width: 4px;
+  height: 24px;
+  background-color: #FF0000;
+}
+
+.ship-wing-left {
+  left: 8px;
+  top: 32px;
+  width: 16px;
+  height: 12px;
+  background-color: #FFFFFF;
+}
+
+.ship-wing-right {
+  left: 32px;
+  top: 32px;
+  width: 16px;
+  height: 12px;
+  background-color: #FFFFFF;
+}
+
+.ship-stripe-left {
+  left: 12px;
+  top: 36px;
+  width: 8px;
+  height: 4px;
+  background-color: #00FFDE;
+}
+
+.ship-stripe-right {
+  left: 36px;
+  top: 36px;
+  width: 8px;
+  height: 4px;
+  background-color: #00FFDE;
+}
+
+.ship-body {
+  left: 24px;
+  top: 8px;
+  width: 8px;
+  height: 44px;
+  background-color: #FFFFFF;
+}
+
+.ship-nose {
+  left: 26px;
+  top: 0;
+  width: 4px;
+  height: 8px;
+  background-color: #FF0000;
+}
+
+/* Red emblem */
+.ship-emblem {
+  left: 24px;
+  top: 24px;
+  width: 8px;
+  height: 10px;
+  background-color: #FF0000;
+}
+
+.ship-flame {
+  left: 26px;
+  top: 52px;
+  width: 4px;
+  height: 6px;
+  background-color: #00FFDE;
+}
+
+/* ---------- Phone number display ---------- */
+.phone-box {
+  border: 2px solid #FFFF00;
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.phone-label {
+  font-size: 14px;
+}
+
+.phone-number {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  color: #FFFF00;
+}
+
+/* ---------- Small screens (around 400px) ---------- */
+@media (max-width: 700px) {
+  .screen {
+    height: 520px;
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  /* Swap keyboard directions for touch directions */
+  .controls {
+    display: none;
+  }
+
+  .controls-mobile {
+    display: block;
+    text-align: right;
+  }
+
+  .controls-mobile .controls-label {
+    font-size: 12px;
+  }
+
+  .controls-label {
+    font-size: 10px;
+  }
+
+  .key {
+    height: 24px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .arrow-key {
+    width: 28px;
+  }
+
+  .space-key {
+    width: 64px;
+    font-size: 8px;
+  }
+
+  .number-row {
+    gap: 6px;
+  }
+
+  .number {
+    font-size: 18px;
+  }
+
+  .backspace {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    line-height: 22px;
+  }
+
+  .phone-box {
+    padding: 8px;
+  }
+
+  .phone-label {
+    font-size: 12px;
+  }
+
+  .phone-number {
+    font-size: 14px;
+  }
+}
