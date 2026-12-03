@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callaga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Game screen -->
+    <main class="screen">
+      <h1 class="title">Callaga</h1>
+
+      <!-- Numbers to shoot -->
+      <div class="number-row">
+        <span class="number">0</span>
+        <span class="number">1</span>
+        <span class="number">2</span>
+        <span class="number">3</span>
+        <span class="number">4</span>
+        <span class="number">5</span>
+        <span class="number">6</span>
+        <span class="number">7</span>
+        <span class="number">8</span>
+        <span class="number">9</span>
+        <span class="backspace">&#9003;</span>
+      </div>
+
+      <!-- Player ship (built from divs) -->
+      <div class="player">
+        <div class="ship">
+          <div class="ship-wing-left"></div>
+          <div class="ship-wing-right"></div>
+          <div class="ship-gun-left"></div>
+          <div class="ship-gun-right"></div>
+          <div class="ship-stripe-left"></div>
+          <div class="ship-stripe-right"></div>
+          <div class="ship-body"></div>
+          <div class="ship-nose"></div>
+          <div class="ship-emblem"></div>
+          <div class="ship-engine"></div>
+          <div class="ship-flame"></div>
+        </div>
+      </div>
+
+      <!-- Phone number display -->
+      <div class="phone-box">
+        <p class="phone-label">Your phone # is:</p>
+        <p class="phone-number">(___) ___-____</p>
+      </div>
+    </main>
+
+    <!-- Controls guide -->
+    <aside class="controls">
+      <p class="controls-label">Arrow keys to move</p>
+      <div class="arrow-keys">
+        <div class="key arrow-key">&larr;</div>
+        <div class="key arrow-key">&rarr;</div>
+      </div>
+      <div class="key space-key">SPACE</div>
+      <p class="controls-label">Space bar to shoot</p>
+    </aside>
+
+  </div>
+
+</body>
+</html>
