@@ -44,7 +44,7 @@ setInterval(moveNumbers, 30);
 
 function moveNumbers() {
 //for mobile
-    if(window.innerWidth<700){
+    if(window.innerWidth < 700){
     rowLimit = 80;
     }
 
@@ -94,5 +94,29 @@ function moveBullet(){
             bullet.style.display = "none";
     }
     bullet.style.bottom = bulletY +"px";
+    
+    checkHit();
     }
 } 
+
+//Bullet Collision - Numbers Disapearing
+let targets = document.querySelectorAll(".number, .backspace");
+
+function checkHit(){
+    let bulletBox = bullet.getBoundingClientRect();
+
+    for(let target of targets){
+        let targetbox = target.getBoundingClientRect();
+
+        let touching = bulletBox.left < targetbox.right &&
+                       bulletBox.right > targetbox.left &&
+                       bulletBox.top < targetbox.bottom &&
+                       bulletBox.bottom > targetbox.top;
+    
+        if(touching && bulletShot == true && target.style.visibility != "hidden"){
+            target.style.visibility = "hidden";
+            bulletShot = false;
+            bullet.style.display = "none";
+        }
+    }
+}
