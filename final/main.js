@@ -40,14 +40,14 @@ let rowX = 0;
 let rowSpeed = 2;
 let rowLimit = 150;
 
-//for mobile
-if(window.innerWidth<700){
-rowLimit = 40;
-}
-
 setInterval(moveNumbers, 30);
 
 function moveNumbers() {
+//for mobile
+    if(window.innerWidth<700){
+    rowLimit = 80;
+    }
+
     rowX = rowX + rowSpeed;
 
     if (rowX > rowLimit) {
@@ -68,21 +68,20 @@ let bulletY = 0;
 let bulletShot = false;
 let bulletLimit = 640;
 
-//mobile
-if(window.innerWidth < 700){
-    bulletLimit = 480;
-}
-
 setInterval(moveBullet, 20);
 
 function shootBullet(){
     if(bulletShot == false){
-        bulletShot = true;
-        bulletX = shipX;
-        bulletY = 160;
-        bullet.style.marginLeft = (bulletX - 2) + "px"; //shifts bullet away from center
-        bullet.style.bottom = bulletY + "px";
-        bullet.style.display = "block";
+    if(window.innerWidth < 700){
+    bulletLimit = 460;
+    }
+    
+    bulletShot = true;
+    bulletX = shipX;
+    bulletY = 160;
+    bullet.style.marginLeft = (bulletX - 2) + "px"; //shifts bullet away from center
+    bullet.style.bottom = bulletY + "px";
+    bullet.style.display = "block";
     }
 }
 
@@ -96,4 +95,4 @@ function moveBullet(){
     }
     bullet.style.bottom = bulletY +"px";
     }
-}
+} 
