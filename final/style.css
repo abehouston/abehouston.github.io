@@ -105,6 +105,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-bottom:160px;
 }
 
 .number {
@@ -300,6 +301,7 @@ body {
 
   .number-row {
     gap: 6px;
+    margin-bottom: 100px
   }
 
   .number {
