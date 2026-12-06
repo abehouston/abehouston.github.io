@@ -38,10 +38,8 @@ document.addEventListener('keydown', function(event) {
 let numberRow = document.querySelector(".formation");
 let rowX = 0;
 let rowY = 0;
-let rowSpeed = 2;
-let rowSpeedY = 1;
-let rowLimit = 40;
-let rowLimitY = 30;
+let directionX = 1;
+let directionY = 1;
 
 setInterval(moveNumbers, 30);
 
@@ -49,31 +47,35 @@ function moveNumbers() {
 //desktop
     rowLimit = 40;
     rowLimitY = 30;
+    let stepX = 2;
+    let stepY = 1;
 //for mobile
     if(window.innerWidth < 700){
     rowLimit = 8;
     rowLimitY = 15;
+    stepX = 0.6;
+    stepY = 0.7;
     }
 
     //side to side
-    rowX = rowX + rowSpeed;
+    rowX = rowX + (stepX * directionX);
 
     if (rowX > rowLimit) {
-        rowSpeed = -2;
+        directionX = -1;
     }
 
     if (rowX < -rowLimit) {
-        rowSpeed = 2;
+        directionX = 1;
     }
 
     //up and down
-    rowY = rowY + rowSpeedY;
+    rowY = rowY + (stepY * directionY);
     if(rowY > rowLimitY){
-        rowSpeedY = -1;
+        directionY = -1;
     }
 
     if(rowY < -rowLimitY){
-        rowSpeedY = 1;
+        directionY = 1;
     }
 
     numberRow.style.left = rowX + "px";
