@@ -35,19 +35,27 @@ document.addEventListener('keydown', function(event) {
 
 //Number Movement
 
-let numberRow = document.querySelector(".number-row");
+let numberRow = document.querySelector(".formation");
 let rowX = 0;
+let rowY = 0;
 let rowSpeed = 2;
-let rowLimit = 150;
+let rowSpeedY = 1;
+let rowLimit = 40;
+let rowLimitY = 30;
 
 setInterval(moveNumbers, 30);
 
 function moveNumbers() {
+//desktop
+    rowLimit = 40;
+    rowLimitY = 30;
 //for mobile
     if(window.innerWidth < 700){
-    rowLimit = 80;
+    rowLimit = 8;
+    rowLimitY = 15;
     }
 
+    //side to side
     rowX = rowX + rowSpeed;
 
     if (rowX > rowLimit) {
@@ -57,7 +65,19 @@ function moveNumbers() {
     if (rowX < -rowLimit) {
         rowSpeed = 2;
     }
+
+    //up and down
+    rowY = rowY + rowSpeedY;
+    if(rowY > rowLimitY){
+        rowSpeedY = -1;
+    }
+
+    if(rowY < -rowLimitY){
+        rowSpeedY = 1;
+    }
+
     numberRow.style.left = rowX + "px";
+    numberRow.style.top = rowY + "px";
 }
 
 //Bullet Movement/Shooting Mechanism
