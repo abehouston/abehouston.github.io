@@ -103,18 +103,31 @@ position: relative; /* my code */
   font-size: 10px;
 }
 
-/* ---------- Row of numbers ---------- */
-.number-row {
-position: relative; /* my code */
+/* ---------- Zig-zag formation of numbers ---------- */
+/* position: relative lets JS move it with top and left */
+.formation {
+  position: relative;
+  top: 0;
+  left: 0;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom:160px;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 100px;
+}
+
+/* Heights that make the zig-zag */
+.up {
+  margin-top: 0;
+}
+
+.down {
+  margin-top: 64px;
 }
 
 .number {
   font-family: 'Press Start 2P', monospace;
   font-size: 36px;
+  line-height: 40px;
   color: #00FFDE;
 }
 
@@ -311,13 +324,18 @@ position: relative; /* my code */
     font-size: 8px;
   }
 
-  .number-row {
-    gap: 6px;
-    margin-bottom: 100px
+  .formation {
+    gap: 14px;
+    margin-bottom: 60px;
+  }
+
+  .down {
+    margin-top: 32px;
   }
 
   .number {
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 20px;
   }
 
   .backspace {
