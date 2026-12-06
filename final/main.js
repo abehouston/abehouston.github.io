@@ -100,6 +100,7 @@ function moveBullet(){
 } 
 
 //Bullet Collision - Numbers Disapearing
+
 let targets = document.querySelectorAll(".number, .backspace");
 
 function checkHit(){
@@ -120,3 +121,58 @@ function checkHit(){
         }
     }
 }
+
+//Mobile Buttons
+
+let gameScreen = document.querySelector(".screen");
+let leftButton = document.querySelector(".left-button");
+let rightButton = document.querySelector(".right-button");
+let moveDirection = "none";
+
+//left
+leftButton.addEventListener("touchstart", function(event){
+    event.preventDefault();
+    moveDirection = "left";
+});
+
+leftButton.addEventListener("touchend", function(){
+    moveDirection = "none";
+});
+
+//right
+rightButton.addEventListener("touchstart", function(event){
+    event.preventDefault();
+    moveDirection = "right";
+});
+
+rightButton.addEventListener("touchend", function(){
+    moveDirection = "none";
+});
+
+setInterval(moveShipMobile, 20);
+    function moveShipMobile(){
+        let limit = Math.min(window.innerWidth, 960) / 2 - 60;
+        
+        if(moveDirection == "left"){
+            shipX =shipX - 5;
+        }
+        else if(moveDirection == "right"){
+            shipX = shipX + 5;
+        }
+
+        if (shipX < -limit){
+            shipX = -limit;
+        }
+        if (shipX > limit){
+            shipX = limit;
+        }
+        
+    ship.style.left = shipX +"px";
+    }
+
+    //shooting tap for mobile
+    gameScreen.addEventListener("click", function(){
+        if(window.innerWidth < 700){
+            shootBullet();
+        }
+    });

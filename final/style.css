@@ -257,6 +257,10 @@ position: relative; /* my code */
   color: #FFFF00;
 }
 
+  .mobile-buttons{ /* my hiding the mobile buttons code */
+    display: none;
+  }
+
 /* ---------- Small screens (around 400px) ---------- */
 @media (max-width: 700px) {
   .screen {
@@ -334,6 +338,32 @@ position: relative; /* my code */
   .phone-number {
     font-size: 14px;
   }
+
+  .mobile-buttons{
+    display:block;
+  }
+
+  /* My mobile buttons code */
+  .move-button{
+    position: absolute;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+    background-color: #000000;
+    color:#00FFDE;
+    border: 2px solid #00FFDE;
+    border-radius: 8px;
+    font-size: 20px;
+  }
+
+  .left-button{
+    left: 16px;
+  }
+
+  .right-button{
+    right: 16px;
+  }
+
 }
 
 /* my bullet code */
