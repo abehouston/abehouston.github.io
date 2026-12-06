@@ -144,6 +144,9 @@ function moveBullet(){
 //Bullet Collision - Numbers Disapearing and Inputted into Box
 
 let targets = document.querySelectorAll(".number, .backspace");
+let backspaceButton = document.querySelector(".backspace");
+let phoneNumber = document.querySelector(".phone-number");
+let phoneDigits = "";
 
 function checkHit(){
     let bulletBox = bullet.getBoundingClientRect();
@@ -160,8 +163,27 @@ function checkHit(){
             target.style.visibility = "hidden";
             bulletShot = false;
             bullet.style.display = "none";
+
+            if(target == backspaceButton){
+                phoneDigits = phoneDigits.substring(0, phoneDigits.length - 1);
+            }
+            else if(phoneDigits.length < 10){
+                phoneDigits = phoneDigits + target.textContent;
+            }
+            updatePhoneNumber();
         }
     }
+}
+
+//Phone number input
+function updatePhoneNumber(){
+    let result = "(___) ___-____";
+
+    for(let i = 0; i < phoneDigits.length; i++){
+        result = result.replace("_", phoneDigits.charAt(i));
+    }
+
+    phoneNumber.textContent = result;
 }
 
 //Mobile Buttons
