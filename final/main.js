@@ -68,7 +68,7 @@ let bulletY = 0;
 let bulletShot = false;
 let bulletLimit = 640;
 
-setInterval(moveBullet, 20);
+setInterval(moveBullet, 10);
 
 function shootBullet(){
     if(bulletShot == false){
