@@ -120,7 +120,7 @@ let bulletLimit = 640;
 setInterval(moveBullet, 10);
 
 function shootBullet(){
-    if(bulletShot == false){
+    if(bulletShot == false && gameOver == false){
     if(window.innerWidth < 700){
     bulletLimit = 460;
     }
@@ -145,6 +145,7 @@ function moveBullet(){
     bullet.style.bottom = bulletY +"px";
     
     checkHit();
+    checkBossHit();
     }
 } 
 
@@ -275,4 +276,49 @@ function explodeNumber(i){
         target.style.visibility = "visible";
     }, 200);
 } 
- 
+
+//Final boss
+let boss = document.querySelector(".boss");
+let popUp = document.querySelector(".popUp");
+let bossOut = false;
+let bossOffset = -300;
+let gameOver = false;
+
+setInterval(moveBoss, 20);
+
+function moveBoss(){//boss come sout after digits full
+    if(phoneDigits.length == 10 && bossOut == false){
+        bossOut = true;
+        bossOffset = -300;
+        boss.style.marginTop = bossOffset + "px";
+        boss.classList.add("show");
+    }
+
+    if(phoneDigits.length < 10 && bossOut == true){ //boss leaves if a digit is deleted
+        bossOut = false;
+        boss.classList.remove("show");
+    }
+
+    if(bossOut == true && bossOffset < 0){//fly in
+        bossOffset = bossOffset + 5;
+        boss.style.marginTop = bossOffset + "px";
+    }
+}
+
+function checkBossHit(){//boss can be hit only after it has landed
+    if(bossOut == true && bossOffset == 0 && bulletShot == true){
+        let bulletBox = bullet.getBoundingClientRect();
+        let bossBox = boss.getBoundingClientRect();
+        let touching = bulletBox.left < bossBox.right &&
+                       bulletBox.right > bossBox.left &&
+                       bulletBox.top < bossBox.bottom &&
+                       bulletBox.bottom > bossBox.top;
+        if (touching){
+            bulletShot = false;
+            bullet.style.display = "none";
+            boss.classList.remove("show");
+            popUp.classList.add("show");
+            gameOver = true;
+        }
+    }
+}
