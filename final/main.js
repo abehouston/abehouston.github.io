@@ -93,8 +93,15 @@ function moveNumbers() {
             numberDirection[i] = 1;
         }
 
-        numbers[i].style.top = numberY[i] + "px";
-
+        //fly in sequence
+        if(flyOffset[i] < 0){
+            flyOffset[i] = flyOffset[i] + 10;
+            if(flyOffset[i] >= 0){
+                flyOffset[i]=0;
+                canHit[i] = true;
+            }
+        }
+        numbers[i].style.top = (numberY[i] + flyOffset[i]) + "px";
     }
 }
 
@@ -143,7 +150,6 @@ function moveBullet(){
 
 //Bullet Collision - Numbers Disapearing and Inputted into Box
 
-let targets = document.querySelectorAll(".number, .backspace");
 let backspaceButton = document.querySelector(".backspace");
 let phoneNumber = document.querySelector(".phone-number");
 let phoneDigits = "";
@@ -151,7 +157,8 @@ let phoneDigits = "";
 function checkHit(){
     let bulletBox = bullet.getBoundingClientRect();
 
-    for(let target of targets){
+    for(let i = 0; i < numbers.length; i++){
+        let target = numbers[i];
         let targetbox = target.getBoundingClientRect();
 
         let touching = bulletBox.left < targetbox.right &&
@@ -159,8 +166,7 @@ function checkHit(){
                        bulletBox.top < targetbox.bottom &&
                        bulletBox.bottom > targetbox.top;
     
-        if(touching && bulletShot == true && target.style.visibility != "hidden"){
-            target.style.visibility = "hidden";
+        if(touching && bulletShot == true && canHit[i] == true){
             bulletShot = false;
             bullet.style.display = "none";
 
@@ -171,6 +177,7 @@ function checkHit(){
                 phoneDigits = phoneDigits + target.textContent;
             }
             updatePhoneNumber();
+            explodeNumber(i);
         }
     }
 }
@@ -240,3 +247,32 @@ setInterval(moveShipMobile, 20);
             shootBullet();
         }
     });
+
+//animating hit sequence and respawn for numbers
+
+let canHit = [];
+let flyOffset = [];
+
+for (let i = 0; i < numbers.length; i++){
+    canHit[i] = true;
+    flyOffset[i] = 0;
+}
+
+function explodeNumber(i){
+    let target = numbers[i];
+    canHit[i] = false;
+
+    target.style.color = "#FF0000"; //flash red
+
+    setTimeout(function(){
+        target.style.visibility = "hidden";
+        target.style.removeProperty("color");
+    }, 200);
+
+    setTimeout(function(){ //2 sec delay for respawn
+        flyOffset[i] = -400;
+        target.style.top = (numberY[i] + flyOffset[i]) + "px";
+        target.style.visibility = "visible";
+    }, 200);
+} 
+ 
