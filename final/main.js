@@ -93,15 +93,24 @@ function moveNumbers() {
             numberDirection[i] = 1;
         }
 
-        //fly in sequence
-        if(flyOffset[i] < 0){
-            flyOffset[i] = flyOffset[i] + 10;
-            if(flyOffset[i] >= 0){
-                flyOffset[i]=0;
-                canHit[i] = true;
+         
+        if(phoneDigits.length == 10 && numbers[i] != backspaceButton){
+            canHit[i] = false;
+        if(flyOffset[i] > -400){
+                flyOffset[i] = flyOffset[i] - 10;
             }
         }
+    
+        else if(flyOffset[i] < 0){
+            flyOffset[i] = flyOffset[i] + 10;
+        if(flyOffset[i] >= 0){
+            flyOffset[i] = 0;
+            canHit[i] = true;
+            }
+        }
+
         numbers[i].style.top = (numberY[i] + flyOffset[i]) + "px";
+
     }
 }
 
@@ -279,34 +288,73 @@ function explodeNumber(i){
 
 //Final boss
 let boss = document.querySelector(".boss");
-let popUp = document.querySelector(".popUp");
-let bossOut = false;
+let bossParts = document.querySelectorAll(".boss div");
+let popup = document.querySelector(".popup");
+let bossState = "gone"; //gone, in or leaving
 let bossOffset = -300;
+let bossX = 0;
+let bossDirection = 1;
 let gameOver = false;
 
 setInterval(moveBoss, 20);
 
 function moveBoss(){//boss come sout after digits full
-    if(phoneDigits.length == 10 && bossOut == false){
-        bossOut = true;
-        bossOffset = -300;
-        boss.style.marginTop = bossOffset + "px";
-        boss.classList.add("show");
+    if(phoneDigits.length == 10 && bossState != "in"){
+        if(bossState == "gone"){
+            bossOffset = -300;
+            bossX = 0;
+            boss.classList.add("show");
+        }
+        bossState = "in";
     }
 
-    if(phoneDigits.length < 10 && bossOut == true){ //boss leaves if a digit is deleted
-        bossOut = false;
-        boss.classList.remove("show");
+    if(phoneDigits.length < 10 && bossState == "in"){ //boss leaves if a digit is deleted
+        bossState = "leaving"
     }
 
-    if(bossOut == true && bossOffset < 0){//fly in
+    if(bossState == "in" && bossOffset < 0){//fly in
         bossOffset = bossOffset + 5;
-        boss.style.marginTop = bossOffset + "px";
     }
+
+    if(bossState == "leaving"){//fly out
+        bossOffset = bossOffset - 5;
+
+        if(bossOffset <= -300){
+            bossState = "gone";
+            boss.classList.remove("show");
+        }
+    } 
+
+    //movement
+    if(bossState == "in" && bossOffset == 0 && gameOver == false){
+        //desktop
+        let bossLimit = 350;
+        let bossStep = 3;
+        //mobile
+        if(window.innerWidth < 700){
+            bossLimit = 120;
+            bossStep = 1;
+        }
+
+        bossX = bossX + bossStep * bossDirection;
+
+        if(bossX > bossLimit){
+            bossDirection = -1;
+        }
+
+        if(bossX < -bossLimit){
+            bossDirection = 1;
+        }
+    }
+
+    boss.style.marginTop = bossOffset + "px";
+    boss.style.left = bossX + "px";
+    boss.style.right = (-bossX) + "px";
+
 }
 
 function checkBossHit(){//boss can be hit only after it has landed
-    if(bossOut == true && bossOffset == 0 && bulletShot == true){
+    if(bossState == "in" && bossOffset == 0 && bulletShot == true){
         let bulletBox = bullet.getBoundingClientRect();
         let bossBox = boss.getBoundingClientRect();
         let touching = bulletBox.left < bossBox.right &&
@@ -316,9 +364,15 @@ function checkBossHit(){//boss can be hit only after it has landed
         if (touching){
             bulletShot = false;
             bullet.style.display = "none";
-            boss.classList.remove("show");
-            popUp.classList.add("show");
             gameOver = true;
+
+            for(let part of bossParts){
+                part.style.backgroundColor = "#FF0000"
+            }
+            setTimeout(function(){
+                boss.classList.remove("show");
+                popup.classList.add("show");
+            }, 200);
         }
     }
 }
