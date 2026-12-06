@@ -125,6 +125,7 @@ position: relative; /* my code */
 }
 
 .number {
+  position: relative;
   font-family: 'Press Start 2P', monospace;
   font-size: 36px;
   line-height: 40px;
@@ -132,6 +133,7 @@ position: relative; /* my code */
 }
 
 .backspace {
+  position: relative;
   width: 40px;
   height: 40px;
   border: 2px solid #FF00DE;

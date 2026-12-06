@@ -36,17 +36,29 @@ document.addEventListener('keydown', function(event) {
 //Number Movement
 
 let numberRow = document.querySelector(".formation");
+let numbers = document.querySelectorAll(".number, .backspace");
 let rowX = 0;
-let rowY = 0;
 let directionX = 1;
-let directionY = 1;
+
+//independent number movement height and direction
+let numberY=[];
+let numberDirection=[];
+
+for (let i = 0; i <numbers.length; i++){
+    numberY[i] = getRandomNumber(-30, 30);
+    numberDirection[i] = 1;
+
+    if (getRandomNumber(0, 1) == 0){
+        numberDirection[i] = -1;
+    }
+}
 
 setInterval(moveNumbers, 30);
 
 function moveNumbers() {
 //desktop
-    rowLimit = 40;
-    rowLimitY = 30;
+    let rowLimit = 40;
+    let rowLimitY = 30;
     let stepX = 2;
     let stepY = 1;
 //for mobile
@@ -68,18 +80,26 @@ function moveNumbers() {
         directionX = 1;
     }
 
-    //up and down
-    rowY = rowY + (stepY * directionY);
-    if(rowY > rowLimitY){
-        directionY = -1;
-    }
-
-    if(rowY < -rowLimitY){
-        directionY = 1;
-    }
-
     numberRow.style.left = rowX + "px";
-    numberRow.style.top = rowY + "px";
+
+    //number movement on its own (up and down)
+    for(let i = 0; i < numbers.length; i++){
+        numberY[i] = numberY[i] + stepY * numberDirection[i];
+
+        if(numberY[i] > rowLimitY){
+            numberDirection[i] = -1;
+        }
+        if(numberY[i] < -rowLimitY){
+            numberDirection[i] = 1;
+        }
+
+        numbers[i].style.top = numberY[i] + "px";
+
+    }
+}
+
+function getRandomNumber(min, max){
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 //Bullet Movement/Shooting Mechanism
@@ -121,7 +141,7 @@ function moveBullet(){
     }
 } 
 
-//Bullet Collision - Numbers Disapearing
+//Bullet Collision - Numbers Disapearing and Inputted into Box
 
 let targets = document.querySelectorAll(".number, .backspace");
 
